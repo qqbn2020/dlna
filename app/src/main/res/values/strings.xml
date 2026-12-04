@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV投屏</string>
+
+    <style name="Theme.TvCast" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101216</item>
+        <item name="android:colorPrimary">#4FC3F7</item>
+        <item name="android:colorAccent">#4FC3F7</item>
+    </style>
+
+    <style name="Theme.TvCast.Black" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#000000</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

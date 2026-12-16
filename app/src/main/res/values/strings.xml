@@ -1,15 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">TV投屏</string>
-
-    <style name="Theme.TvCast" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#101216</item>
-        <item name="android:colorPrimary">#4FC3F7</item>
-        <item name="android:colorAccent">#4FC3F7</item>
-    </style>
-
-    <style name="Theme.TvCast.Black" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#000000</item>
-        <item name="android:windowNoTitle">true</item>
-    </style>
+    <string name="device_name_default">TVCast</string>
+    <string name="hint_wifi">手机与电视连接同一 Wi-Fi，在视频 App 中点击「TV」图标即可投屏</string>
+    <string name="ip_prefix">IP: %1$s</string>
+    <string name="ip_offline">未连接网络，请确认电视已接入 Wi-Fi 或网线</string>
+    <string name="qr_hint_title">搜不到设备？用手机浏览器扫左侧二维码</string>
+    <string name="qr_hint_body">打开网页推屏，粘贴视频链接即可播放，网页内还能暂停/恢复/调音量</string>
+    <string name="qr_desc">网页推屏二维码</string>
+    <string name="status_idle">待机中，等待手机投屏…</string>
+    <string name="status_playing">正在投屏播放</string>
+    <string name="status_paused">投屏已暂停</string>
+    <string name="status_transitioning">连接中…</string>
+    <string name="service_on">投屏服务：运行中</string>
+    <string name="service_off">投屏服务：已停止</string>
+    <string name="btn_stop_service">停止投屏服务</string>
+    <string name="btn_start_service">启动投屏服务</string>
+    <string name="btn_overlay">开启悬浮窗权限（投屏时才能自动弹出播放页）</string>
+    <string name="rename_title">修改设备名（手机搜索时显示）</string>
+    <string name="rename_hint">点击设备名可修改</string>
+    <string name="rename_ok">确定</string>
+    <string name="rename_cancel">取消</string>
+    <string name="status_detail">已连接设备 %1$d · 进度 %2$s / %3$s · 端口 %4$d</string>
+    <string name="status_detail_no_port">已连接设备 %1$d · 等待服务就绪…</string>
+    <string name="player_title">投屏播放中</string>
+    <string name="player_hint">返回键回到待机页，播放继续</string>
+    <string name="image_title">图片投屏</string>
+    <string name="image_loading">图片加载中…</string>
+    <string name="image_failed">图片加载失败，请检查链接</string>
 </resources>

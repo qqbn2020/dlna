@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#101216</color>
+    <color name="surface">#1C2027</color>
+    <color name="surface_focused">#2B6CB0</color>
+    <color name="surface_pressed">#3B82C4</color>
+    <color name="stroke">#333A45</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#9AA0A6</color>
+    <color name="accent">#4FC3F7</color>
+    <color name="status">#FFD54F</color>
+    <color name="danger">#B71C1C</color>
+    <color name="qr_bg">#FFFFFF</color>
+</resources>

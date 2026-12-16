@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TvCast" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorPrimary">@color/accent</item>
+        <item name="android:colorAccent">@color/accent</item>
+    </style>
+
+    <style name="Theme.TvCast.Black" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+
+    <style name="TvButton" parent="android:Widget.Material.Button">
+        <item name="android:background">@drawable/btn_selector</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/body_size</item>
+        <item name="android:minHeight">@dimen/btn_min_height</item>
+        <item name="android:paddingStart">@dimen/btn_padding_h</item>
+        <item name="android:paddingEnd">@dimen/btn_padding_h</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="TvButton.Danger">
+        <item name="android:background">@drawable/btn_danger_selector</item>
+    </style>
+</resources>

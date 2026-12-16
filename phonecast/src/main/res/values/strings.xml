@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">TVCast手机投屏</string>
-
-    <style name="Theme.Phone" parent="android:Theme.Material.Light.NoActionBar" />
+    <string name="title">TVCast 手机镜像投屏</string>
+    <string name="subtitle">把手机屏幕实时投到装有 TVCast 的电视上</string>
+    <string name="hint_ip">电视 IP 地址（TV 端待机页可查看）</string>
+    <string name="btn_discover">自动发现电视</string>
+    <string name="btn_start">开始投屏</string>
+    <string name="btn_pause">暂停</string>
+    <string name="btn_resume">恢复</string>
+    <string name="btn_stop">停止投屏</string>
+    <string name="status_idle">未投屏</string>
+    <string name="status_searching">正在搜索电视…</string>
+    <string name="status_not_found">未发现电视，请确认 TV 端已打开且与手机同一 Wi-Fi</string>
+    <string name="status_picker_title">选择电视</string>
+    <string name="status_selected">已选择: %1$s</string>
+    <string name="status_cancel">已取消录屏授权</string>
+    <string name="status_connecting">连接中…</string>
+    <string name="toast_ip_required">请输入电视 IP</string>
+    <string name="btn_cancel">取消</string>
 </resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 大屏/4K 电视：等比放大字号与间距，避免 10 英尺观看时过小 -->
+    <dimen name="page_padding">56dp</dimen>
+    <dimen name="title_size">44sp</dimen>
+    <dimen name="subtitle_size">20sp</dimen>
+    <dimen name="body_size">22sp</dimen>
+    <dimen name="status_size">26sp</dimen>
+    <dimen name="detail_size">18sp</dimen>
+    <dimen name="qr_size">220dp</dimen>
+    <dimen name="gap_large">32dp</dimen>
+</resources>

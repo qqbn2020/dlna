@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="page_padding">40dp</dimen>
+    <dimen name="title_size">36sp</dimen>
+    <dimen name="subtitle_size">16sp</dimen>
+    <dimen name="body_size">18sp</dimen>
+    <dimen name="status_size">22sp</dimen>
+    <dimen name="detail_size">15sp</dimen>
+    <dimen name="qr_size">180dp</dimen>
+    <dimen name="btn_padding_h">40dp</dimen>
+    <dimen name="btn_min_height">52dp</dimen>
+    <dimen name="gap_small">6dp</dimen>
+    <dimen name="gap_medium">16dp</dimen>
+    <dimen name="gap_large">24dp</dimen>
+</resources>

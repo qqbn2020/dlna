@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TVCast 网页推屏</title>
+<style>
+:root{--bg:#101216;--card:#1c2027;--line:#333a45;--fg:#eef1f5;--dim:#96a0ad;--accent:#4FC3F7;--danger:#c53030}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--fg);max-width:560px;margin:0 auto;padding:20px 18px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:13px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;color:var(--dim);font-size:13px;margin:0 0 6px}
+input{width:100%;padding:13px 14px;font-size:16px;border-radius:10px;border:1px solid var(--line);background:#12161c;color:var(--fg);margin-bottom:10px}
+input:focus{outline:none;border-color:var(--accent)}
+button{padding:12px 16px;margin:4px 3px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:#28313c;color:var(--fg);cursor:pointer;min-height:44px}
+button:active{transform:scale(.97)}
+button.primary{background:#2b6cb0;border-color:#2b6cb0;width:100%;margin:6px 0 0;font-weight:600}
+button.danger{background:var(--danger);border-color:var(--danger)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.row button{flex:1 1 auto;min-width:72px}
+.tag{color:var(--dim);font-size:13px;line-height:44px;padding:0 6px}
+.section-title{font-size:14px;color:var(--dim);margin:0 0 10px;letter-spacing:.5px}
+#status{font-size:14px;line-height:1.7;color:var(--dim);margin-top:10px}
+#status b{color:var(--accent);font-weight:600}
+.bar{height:6px;background:#0c1015;border-radius:4px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+#msg{font-size:14px;margin-top:10px;min-height:20px;color:var(--accent)}
+details summary{cursor:pointer;color:var(--dim);font-size:14px;padding:6px 0}
+.tip{color:var(--dim);font-size:13px;line-height:1.7;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>TVCast 网页推屏</h1>
+<div class="sub">手机与电视连接同一 Wi-Fi · 粘贴链接即可推送</div>
+
+<div class="card">
+  <div class="section-title">推送内容</div>
+  <label for="uri">视频 / 图片地址</label>
+  <input id="uri" placeholder="http(s)://… 支持 mp4 / m3u8 / mkv / 图片" autocomplete="off">
+  <label for="sub">外挂字幕（可选，.srt 或 .vtt）</label>
+  <input id="sub" placeholder="字幕地址" autocomplete="off">
+  <details>
+    <summary>高级选项（标题 / 防盗链请求头）</summary>
+    <label for="title" style="margin-top:10px">显示标题</label>
+    <input id="title" placeholder="留空则显示「网页推屏」" autocomplete="off">
+    <label for="ua">User-Agent</label>
+    <input id="ua" placeholder="留空使用默认 UA" autocomplete="off">
+    <label for="referer">Referer</label>
+    <input id="referer" placeholder="部分防盗链视频必填" autocomplete="off">
+  </details>
+  <button class="primary" onclick="push()">推送到电视播放</button>
+  <div id="msg"></div>
+</div>
+
+<div class="card">
+  <div class="section-title">当前状态</div>
+  <div id="status">读取中…</div>
+  <div class="bar"><i id="bar"></i></div>
+</div>
+
+<div class="card">
+  <div class="section-title">播放控制</div>
+  <div class="row">
+    <button onclick="api('pause')">暂停</button>
+    <button onclick="api('play')">恢复</button>
+    <button class="danger" onclick="api('stop')">停止</button>
+  </div>
+  <div class="row">
+    <button onclick="api('voldown')">音量 −</button>
+    <button onclick="api('volup')">音量 +</button>
+  </div>
+  <div class="row">
+    <span class="tag">进度(秒)</span>
+    <input id="seek" type="number" min="0" step="1" style="flex:1 1 110px;width:auto;margin:4px 3px">
+    <button onclick="seekTo()">跳转</button>
+  </div>
+  <div class="row">
+    <span class="tag">倍速</span>
+    <button onclick="api('speed',0.5)">0.5x</button>
+    <button onclick="api('speed',1)">1x</button>
+    <button onclick="api('speed',1.5)">1.5x</button>
+    <button onclick="api('speed',2)">2x</button>
+  </div>
+  <div class="row">
+    <span class="tag">画质</span>
+    <button onclick="api('quality','auto')">自动</button>
+    <button onclick="api('quality','1080')">1080p</button>
+    <button onclick="api('quality','720')">720p</button>
+    <button onclick="api('quality','480')">480p</button>
+  </div>
+</div>
+
+<div class="tip">提示：本地视频可先用手机浏览器打开再投送；屏幕镜像请使用配套手机端 App。所有接口仅限家庭内网使用。</div>
+
+<script>
+function msg(t){document.getElementById('msg').textContent=t}
+function post(path,obj){return fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)}).then(function(r){return r.json()})}
+function push(){
+  var u=document.getElementById('uri').value.trim();
+  if(!u){msg('请输入视频地址');return}
+  var o={uri:u};
+  ['sub','title','ua','referer'].forEach(function(k){var v=document.getElementById(k).value.trim();if(v)o[k]=v});
+  post('/api/push',o).then(function(j){msg(j.ok?'已推送到电视':'推送失败: '+(j.err||''));refresh()})
+    .catch(function(){msg('请求失败，请确认连同一 Wi-Fi')});
+}
+function api(a,v){post('/api/control',{action:a,value:v}).then(function(j){msg(j.ok?'已执行 '+a:'执行失败');setTimeout(refresh,600)}).catch(function(){msg('请求失败')})}
+function seekTo(){var v=document.getElementById('seek').value;if(v!=='')api('seek',Number(v))}
+function fmt(s){s=Math.max(0,Math.floor(s||0));var m=Math.floor(s/60);return m+':'+('0'+(s%60)).slice(-2)}
+function refresh(){
+  fetch('/api/status').then(function(r){return r.json()}).then(function(j){
+    if(!j.ok)return;
+    var names={PLAYING:'播放中',PAUSED_PLAYBACK:'已暂停',STOPPED:'已停止',TRANSITIONING:'缓冲中',NO_MEDIA_PRESENT:'待机中'};
+    document.getElementById('status').innerHTML='状态 <b>'+(names[j.state]||j.state)+'</b>　音量 <b>'+j.volume+'</b>'+(j.muted?'　<b>静音</b>':'')+'　订阅设备 <b>'+j.subscribers+'</b><br>'+
+      (j.title?('标题 <b>'+j.title.replace(/</g,'&lt;')+'</b><br>'):'')+'进度 '+fmt(j.position)+' / '+fmt(j.duration);
+    var pct=j.duration>0?Math.min(100,j.position*100/j.duration):0;
+    document.getElementById('bar').style.width=pct+'%';
+    if(!document.getElementById('seek').value&&!document.getElementById('seek').matches(':focus'))document.getElementById('seek').placeholder=fmt(j.position);
+  }).catch(function(){document.getElementById('status').textContent='无法连接电视服务'});
+}
+refresh();setInterval(refresh,2000);
+</script>
+</body>
+</html>

@@ -3,6 +3,13 @@
 参考乐播投屏的核心能力，为安卓电视/盒子打造的 **DLNA 媒体渲染器（MediaRenderer）**。
 手机与电视连同一 Wi-Fi 后，腾讯视频、爱奇艺、优酷、B 站等 App 点「TV」图标即可推送到电视播放。
 
+## 下载
+
+最新版本安装包见 [GitHub Releases](https://github.com/qqbn2020/dlna/releases/latest)（当前版本 `v1.0.0`）：
+
+- **TV 端**：[app-debug.apk](https://github.com/qqbn2020/dlna/releases/latest/download/app-debug.apk)（约 7.9M）
+- **手机端**：[phonecast-debug.apk](https://github.com/qqbn2020/dlna/releases/latest/download/phonecast-debug.apk)（约 810K）
+
 ## 环境要求
 
 - minSdk 21（Android 5.0）｜ targetSdk 34
